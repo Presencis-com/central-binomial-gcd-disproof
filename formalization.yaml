@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 disproof of Chan-Liang Chung's odd-integer central binomial GCD conjecture (arXiv:2612.11603)"
+  description: >-
+    A self-contained Lean 4 refutation of the odd-integer conjecture (`gcdCoprimeBand_odd`) from
+    Chan-Liang Chung's preprint "On the greatest common divisor of central binomial coefficients
+    with coprime lower and upper indices" (arXiv:2612.11603), tracked in
+    google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2612.11603/CentralBinomialGcd.lean).
+    The counterexample is the odd composite integer n = 3^21 + 3^6 + 3 = 10460353935, whose
+    largest prime power <= n is the prime p = 10460353873 (giving Soulé threshold b(n) = 62 and
+    distinguishedPrime n = p != 3). Because 3 | n and every base-3 carry-free index k in the
+    central band (62, n - 62) shares a factor of 5 or 43 with n, 9 divides C(n, k) for every
+    k in B_1(n), so 9 divides gcd B_1(n) whereas 9 does not divide n * p.
+    Verified with strictly the three standard axioms [propext, Classical.choice, Quot.sound],
+    zero sorry, and zero native_decide.
+  authors:
+    - "Scott Brown"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Scott Brown"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A05", "11A41"]
+
+sources:
+  - title: "On the greatest common divisor of central binomial coefficients with coprime lower and upper indices"
+    contributors:
+      - name: "Chan-Liang Chung"
+        role: "author"
+    id: "arXiv:2612.11603"
+    type: paper
+    location: "Conjecture on odd non-prime-power n (gcdCoprimeBand_odd)"
+    relationship: other
+    note: >-
+      Formalized as `Arxiv.«2612.11603».gcdCoprimeBand_odd` in google-deepmind/formal-conjectures
+      (`FormalConjectures/Arxiv/2612.11603/CentralBinomialGcd.lean`).
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete refutation of `Arxiv.«2612.11603».gcdCoprimeBand_odd` via explicit counterexample
+    n = 3^21 + 3^6 + 3 = 10460353935, zero sorry, zero native_decide, standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Arxiv.«2612.11603».not_gcdCoprimeBand_odd"
+      file: "SolutionCentralBinomialGcd.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted formalization"]
+      tool_setup: >-
+        AI-assisted mathematical counterexample construction and Lean 4 formalization directed,
+        reviewed, and verified by Scott Brown (Presencis Ltd), built against
+        leanprover/lean4:v4.36.0 and Mathlib v4.36.0.
+  notes: >-
+    AI models assisted with counterexample discovery and Lean 4 formalization under human
+    direction by Scott Brown (Presencis Ltd).
+
+review:
+  status: "ai-reviewed"
+  reviewers: []
+  notes: >-
+    No external human referee review yet; machine-checked in Lean 4 against standard axioms
+    only with zero sorry and zero native_decide.
+
+acknowledgements: "Mathlib4 contributors, the Lean 4 team, and Google DeepMind Formal Conjectures."

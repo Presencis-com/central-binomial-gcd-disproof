@@ -1,0 +1,24 @@
+name = "presencis_central_binomial_gcd"
+version = "0.1.0"
+keywords = ["math", "number-theory"]
+defaultTargets = ["ChallengeCentralBinomialGcd", "SolutionCentralBinomialGcd"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CentralBinomialGcd"
+
+[[lean_lib]]
+name = "ChallengeCentralBinomialGcd"
+roots = ["ChallengeCentralBinomialGcd"]
+
+[[lean_lib]]
+name = "SolutionCentralBinomialGcd"
+roots = ["SolutionCentralBinomialGcd"]
