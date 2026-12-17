@@ -2,7 +2,7 @@
   "challenge_module": "ChallengeCentralBinomialGcd",
   "solution_module": "SolutionCentralBinomialGcd",
   "theorem_names": [
-    "Arxiv.«2612.11603».not_gcdCoprimeBand_odd"
+    "Arxiv261211603.not_gcdCoprimeBand_odd"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -14,7 +14,7 @@ posed by Chan-Liang Chung in *On the greatest common divisor of central binomial
 with coprime lower and upper indices* (arXiv:2612.11603).
 -/
 
-namespace Arxiv.«2612.11603»
+namespace Arxiv261211603
 
 /-- The largest prime power not exceeding `n`. -/
 noncomputable def largestPrimePower (n : ℕ) : ℕ :=
@@ -45,4 +45,4 @@ theorem not_gcdCoprimeBand_odd :
       gcdCoprimeBand n = n * distinguishedPrime n := by
   sorry
 
-end Arxiv.«2612.11603»
+end Arxiv261211603

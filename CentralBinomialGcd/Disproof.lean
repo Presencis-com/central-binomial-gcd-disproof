@@ -31,7 +31,7 @@ Take $n = 3^{21} + 3^6 + 3 = 10460353935 = 3 \cdot 5 \cdot 43 \cdot 16217603$.
   so $9 \mid \mathrm{gcdCoprimeBand}(n)$, contradicting $\mathrm{gcdCoprimeBand}(n) = n \cdot p$.
 -/
 
-namespace Arxiv.«2612.11603»
+namespace Arxiv261211603
 
 /-- The largest prime power not exceeding `n`. -/
 noncomputable def largestPrimePower (n : ℕ) : ℕ :=
@@ -474,4 +474,4 @@ theorem not_gcdCoprimeBand_odd :
   rcases exists_counterexample_gcdCoprimeBand_odd with ⟨n, hn, hodd, hpp, hne⟩
   exact hne (hall n hn hodd hpp)
 
-end Arxiv.«2612.11603»
+end Arxiv261211603
